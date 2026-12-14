@@ -104,6 +104,11 @@ echo 'Install Google Fonts'
 echo '--------------'
 cd ~/Library/Fonts/ && rm -rf google-fonts && git clone https://github.com/google/fonts.git google-fonts && cd -
 
+echo 'Install Claude Code (CLI)'
+echo '-------------------------'
+curl -fsSL https://claude.ai/install.sh | bash
+export PATH="$HOME/.local/bin:$PATH" # setup.sh trägt damit die MCP-Server ein
+
 echo 'Claude Code / Cursor: Anweisungen, Skills, Agents verlinken'
 echo '-----------------------------------------------------------'
 # Braucht den SSH-Key für GitHub; setup.sh ist idempotent
@@ -128,8 +133,7 @@ echo '1. App-Einstellungen liegen per Mackup in iCloud Drive (Apps: macos/.macku
 echo '2. Set some sensible os x defaults by running: $HOME/.dotfiles/macos/set-defaults.sh'
 echo '3. Make a .dotfiles-custom/shell/.aliases for your personal commands'
 echo '4. Office 365, Cloudya, TermHere and Sonos can not be installed automatically. Please do to manually if you want to.'
-echo '5. Claude Code (CLI) installieren und danach ~/code/imping/ai/setup.sh erneut ausführen, damit die MCP-Server eingetragen werden.'
-echo '6. MacGiro gibt es nicht per brew, bitte manuell installieren.'
+echo '5. `claude` starten und anmelden, MCP-Server danach über /mcp anmelden.'
 
 echo '++++++++++++++++++++++++++++++'
 echo '++++++++++++++++++++++++++++++'
