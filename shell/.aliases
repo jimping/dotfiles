@@ -4,7 +4,6 @@ alias phpunitw="phpunit-watcher watch"
 alias a="php artisan"
 alias acc="a cache:clear && a view:clear && a config:clear"
 alias ar="php artisan remote"
-alias c="composer"
 alias cu="composer update"
 alias cr="composer require"
 alias crm="composer remove"
@@ -19,7 +18,7 @@ alias nah='git reset --hard;git clean -df'
 alias pp="php artisan test --parallel"
 alias d="php artisan dusk"
 alias config="vi ~/.ssh/config"
-alias copykey='command cat ~/.ssh/id_rsa.public | pbcopy'
+alias copykey='command cat ~/.ssh/id_rsa.pub | pbcopy'
 alias sail='./vendor/bin/sail'
 
 # JavaScript
@@ -105,6 +104,3 @@ alias update="composer global update && npm update -g && brew update && brew upg
 # Scripts
 alias seo-files="~/.dotfiles/scripts/seo-files.sh"
 
-# Find
-alias fif="find $1 -name $2 -type f"
-alias fif2="echo $1 $2"

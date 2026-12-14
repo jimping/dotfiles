@@ -1,8 +1,6 @@
 # Path to your oh-my-zsh configuration.
 ZSH=$HOME/.oh-my-zsh
 
-ZSH_CUSTOM=$HOME/.dotfiles/misc/oh-my-zsh-custom
-
 # Set name of the theme to load.
 # Look in ~/.oh-my-zsh/themes/
 # Optionally, if you set this to "random", it'll load a random theme each
@@ -17,9 +15,14 @@ DEFAULT_USER=$(whoami)
 # Example format: plugins=(rails git textmate ruby lighthouse)
 plugins=(git laravel composer macos)
 
+# Keine doppelten PATH-Einträge
+typeset -U path PATH
+
+# Docker-Completions vor oh-my-zsh eintragen, damit compinit nur einmal läuft
+[ -d "$HOME/.docker/completions" ] && fpath=("$HOME/.docker/completions" $fpath)
+
 source $ZSH/oh-my-zsh.sh
 
-export PATH=Users/$DEFAULT_USER/.rvm/gems/ruby-2.1.2/bin:$PATH
 #set numeric keys
 # 0 . Enter
 bindkey -s "^[Op" "0"
@@ -54,23 +57,10 @@ for file in ~/.dotfiles-custom/shell/.{exports,aliases,functions,zshrc}; do
 done
 unset file
 
-# Load rvm
-[[ -s "$HOME/.rvm/scripts/rvm" ]] && . "$HOME/.rvm/scripts/rvm"
-
-export PATH="$PATH:$HOME/.rvm/bin"
 . $HOME/.dotfiles/shell/z.sh
 
-# Sudoless npm https://github.com/sindresorhus/guides/blob/master/npm-global-without-sudo.md
-NPM_PACKAGES="${HOME}/.npm-packages"
-export PATH="$PATH:$NPM_PACKAGES/bin"
-# Preserve MANPATH if you already defined it somewhere in your config.
-# Otherwise, fall back to `manpath` so we can inherit from `/etc/manpath`.
-export MANPATH="${MANPATH-$(manpath)}:$NPM_PACKAGES/share/man"
-
-export PATH=$HOME/.dotfiles/bin:$PATH
-
 # Import ssh keys in keychain
-ssh-add -A 2>/dev/null
+ssh-add --apple-load-keychain 2>/dev/null
 
 # Setup xdebug
 export XDEBUG_CONFIG="idekey=PHPSTORM"
@@ -92,31 +82,38 @@ export PATH=/Users/jonas/Library/Python/3.11/bin:$PATH
 export UID=$(id -u)
 export GID=$(id -g)
 
-if which rbenv >/dev/null; then eval "$(rbenv init -)"; fi
-
 export NVM_DIR="$HOME/.nvm"
-[ -s "$NVM_DIR/nvm.sh" ] && \. "$NVM_DIR/nvm.sh"                   # This loads nvm
-[ -s "$NVM_DIR/bash_completion" ] && \. "$NVM_DIR/bash_completion" # This loads nvm bash_completion
+# nvm.sh ist langsam: Standard-Node direkt in den PATH, nvm selbst erst beim ersten Aufruf laden
+load_nvm() {
+    unset -f nvm load_nvm
+    [ -s "$NVM_DIR/nvm.sh" ] && \. "$NVM_DIR/nvm.sh" "$@"
+    [ -s "$NVM_DIR/bash_completion" ] && \. "$NVM_DIR/bash_completion"
+}
+nvm() { load_nvm --no-use; nvm "$@"; }
+
+nvm_default=""
+[ -r "$NVM_DIR/alias/default" ] && nvm_default=$(<"$NVM_DIR/alias/default")
+# Neueste installierte Version, die zum Alias passt (z. B. 26 oder 26.12.1)
+nvm_bin=($NVM_DIR/versions/node/v${nvm_default#v}(|.*)/bin(NnOn))
+if [[ -n "$nvm_default" && -n "$nvm_bin[1]" ]]; then
+    path=("$nvm_bin[1]" $path)
+else
+    load_nvm # Alias wie lts/* oder node: nvm selbst auflösen lassen
+fi
+unset nvm_default nvm_bin
 
 # Ruby
 if [ -d "/opt/homebrew/opt/ruby/bin" ]; then
     export PATH=/opt/homebrew/opt/ruby/bin:$PATH
-    export PATH=$(gem environment gemdir)/bin:$PATH
+    path=(/opt/homebrew/lib/ruby/gems/*/bin(NnOn) $path)
 fi
 
 # uv tools und andere Nutzer-Binaries
 export PATH="$PATH:$HOME/.local/bin"
-export PATH="/usr/local/opt/libpq/bin:$PATH"
+export PATH="/opt/homebrew/opt/libpq/bin:$PATH"
 
 # opencode
 export PATH="$HOME/.opencode/bin:$PATH"
-
-# Docker Desktop CLI completions
-if [ -d "$HOME/.docker/completions" ]; then
-  fpath=("$HOME/.docker/completions" $fpath)
-  autoload -Uz compinit
-  compinit
-fi
 
 # direnv
 command -v direnv >/dev/null && eval "$(direnv hook zsh)"

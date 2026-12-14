@@ -37,7 +37,7 @@ cd ~/.dotfiles/shell
 chmod +x z.sh
 
 sudo mkdir -p /usr/local/bin
-sudo chown "${DEFAULT_USER}:admin" /usr/local/bin
+sudo chown "$(whoami):admin" /usr/local/bin
 
 echo 'Install homebrew'
 echo '----------------'
@@ -103,10 +103,6 @@ ln -sfn $HOME/.dotfiles/misc/php-limits.ini /opt/homebrew/etc/php/$PHP_VERSION/c
 echo 'Install Google Fonts'
 echo '--------------'
 cd ~/Library/Fonts/ && rm -rf google-fonts && git clone https://github.com/google/fonts.git google-fonts && cd -
-
-echo 'Configure PHPCS'
-echo '--------------'
-phpcs --config-set installed_paths ~/.dotfiles/phpcs
 
 echo '++++++++++++++++++++++++++++++'
 echo '++++++++++++++++++++++++++++++'

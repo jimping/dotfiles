@@ -20,6 +20,11 @@ function ssh-docker() {
     docker exec -it "$@" bash
 }
 
+# Find files by name: fif <dir> <pattern>
+function fif() {
+    find "$1" -name "$2" -type f
+}
+
 # Create a new directory and enter it
 function mkd() {
     mkdir -p "$@" && cd "$@"
@@ -28,10 +33,8 @@ function mkd() {
 # Start an HTTP server from a directory, optionally specifying the port
 function server() {
     local port="${1:-9000}"
-    sleep 2 && open "http://localhost:${port}/" &
-    # Set the default Content-Type to `text/plain` instead of `application/octet-stream`
-    # And serve everything as UTF-8 (although not technically correct, this doesn’t break anything for binary files)
-    python -c $'import SimpleHTTPServer;\nmap = SimpleHTTPServer.SimpleHTTPRequestHandler.extensions_map;\nmap[""] = "text/plain";\nfor key, value in map.items():\n\tmap[key] = value + ";charset=UTF-8";\nSimpleHTTPServer.test();' "$port"
+    (sleep 2 && open "http://localhost:${port}/") &
+    python3 -m http.server "$port"
 }
 
 # Start a PHP server from a directory, optionally specifying the port
@@ -39,7 +42,7 @@ function server() {
 function phpserver() {
     local port="${1:-4000}"
     local ip=$(ipconfig getifaddr en0)
-    sleep 2 && open "http://${ip}:${port}/" &
+    (sleep 2 && open "http://${ip}:${port}/") &
     php -S "${ip}:${port}"
 }
 
@@ -97,13 +100,13 @@ function commit() {
     fi
 
     git add .
-    eval "git commit -a -m '${commitMessage}'"
+    git commit -a -m "$commitMessage"
 }
 
 function opendb() {
     [ ! -f .env ] && {
         echo "No .env file found."
-        exit 1
+        return 1
     }
 
     DB_CONNECTION=$(grep DB_CONNECTION .env | grep -v -e '^\s*#' | cut -d '=' -f 2-)
@@ -115,8 +118,8 @@ function opendb() {
 
     DB_URL="${DB_CONNECTION}://${DB_USERNAME}:${DB_PASSWORD}@${DB_HOST}:${DB_PORT}/${DB_DATABASE}"
 
-    echo "Opening ${DB_URL}"
-    open $DB_URL
+    echo "Opening ${DB_CONNECTION}://${DB_USERNAME}@${DB_HOST}:${DB_PORT}/${DB_DATABASE}"
+    open "$DB_URL"
 }
 
 function scheduler() {
