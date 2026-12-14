@@ -59,6 +59,11 @@ echo '-------------------------------------------------------'
 # mas braucht eine Anmeldung im App Store, sonst schlagen die mas-Einträge fehl
 brew bundle --file=$HOME/.dotfiles/Brewfile
 
+echo 'iTerm: Einstellungen aus den Dotfiles laden'
+echo '-------------------------------------------'
+defaults write com.googlecode.iterm2 PrefsCustomFolder -string "$HOME/.dotfiles/misc/iterm"
+defaults write com.googlecode.iterm2 LoadPrefsFromCustomFolder -bool true
+
 echo 'Install Python tools (uv)'
 echo '-------------------------'
 uv tool install ptpython
@@ -126,11 +131,10 @@ echo 'All done!'
 echo '++++++++++++++++++++++++++++++'
 echo 'Some optional tidbits'
 
-echo '1. iTerm liest seine Einstellungen aus ~/Documents/Work/iTerm (iCloud): Settings > General > Settings, Ordner dort eintragen.'
-echo '2. Set some sensible os x defaults by running: $HOME/.dotfiles/macos/set-defaults.sh'
-echo '3. Make a .dotfiles-custom/shell/.aliases for your personal commands'
-echo '4. Office 365, Cloudya, TermHere and Sonos can not be installed automatically. Please do to manually if you want to.'
-echo '5. `claude` starten und anmelden, MCP-Server danach über /mcp anmelden.'
+echo '1. Set some sensible os x defaults by running: $HOME/.dotfiles/macos/set-defaults.sh'
+echo '2. Make a .dotfiles-custom/shell/.aliases for your personal commands'
+echo '3. Office 365, Cloudya, TermHere and Sonos can not be installed automatically. Please do to manually if you want to.'
+echo '4. `claude` starten und anmelden, MCP-Server danach über /mcp anmelden.'
 
 echo '++++++++++++++++++++++++++++++'
 echo '++++++++++++++++++++++++++++++'
