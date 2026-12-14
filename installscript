@@ -133,8 +133,7 @@ echo 'Some optional tidbits'
 
 echo '1. Set some sensible os x defaults by running: $HOME/.dotfiles/macos/set-defaults.sh'
 echo '2. Make a .dotfiles-custom/shell/.aliases for your personal commands'
-echo '3. Office 365, Cloudya, TermHere and Sonos can not be installed automatically. Please do to manually if you want to.'
-echo '4. `claude` starten und anmelden, MCP-Server danach über /mcp anmelden.'
+echo '3. `claude` starten und anmelden, MCP-Server danach über /mcp anmelden.'
 
 echo '++++++++++++++++++++++++++++++'
 echo '++++++++++++++++++++++++++++++'
