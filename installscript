@@ -125,15 +125,18 @@ else
     echo "imping/ai fehlt (SSH-Key?). Später klonen und $AI_REPO/setup.sh ausführen."
 fi
 
+echo 'macOS-Einstellungen setzen'
+echo '--------------------------'
+bash $HOME/.dotfiles/macos/set-defaults.sh
+
 echo '++++++++++++++++++++++++++++++'
 echo '++++++++++++++++++++++++++++++'
 echo 'All done!'
 echo '++++++++++++++++++++++++++++++'
 echo 'Some optional tidbits'
 
-echo '1. Set some sensible os x defaults by running: $HOME/.dotfiles/macos/set-defaults.sh'
-echo '2. Make a .dotfiles-custom/shell/.aliases for your personal commands'
-echo '3. `claude` starten und anmelden, MCP-Server danach über /mcp anmelden.'
+echo '1. Make a .dotfiles-custom/shell/.aliases for your personal commands'
+echo '2. `claude` starten und anmelden, MCP-Server danach über /mcp anmelden.'
 
 echo '++++++++++++++++++++++++++++++'
 echo '++++++++++++++++++++++++++++++'
