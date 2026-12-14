@@ -103,4 +103,6 @@ alias update="composer global update && npm update -g && brew update && brew upg
 
 # Scripts
 alias seo-files="~/.dotfiles/scripts/seo-files.sh"
+alias secrets-backup="~/.dotfiles/scripts/secrets-backup.sh"
+alias secrets-restore="~/.dotfiles/scripts/secrets-restore.sh"
 

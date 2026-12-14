@@ -9,6 +9,8 @@ tap "shopify/shopify"
 tap "stripe/stripe-cli", trusted: true
 # Search tool like grep, but optimized for programmers
 brew "ack"
+# Dateiverschlüsselung, für scripts/secrets-*.sh
+brew "age"
 # GitOps Continuous Delivery for Kubernetes
 brew "argocd"
 # Official Amazon AWS command-line interface
