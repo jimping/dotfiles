@@ -3,6 +3,12 @@
 # Nur ANSI-Farben, damit der Prompt dem Terminal-Theme (hell/dunkel) folgt
 command_timeout = 1000
 
+# Einzeiliger Prompt ohne Leerzeile davor
+add_newline = false
+
+[line_break]
+disabled = true
+
 [directory]
 truncation_length = 4
 truncate_to_repo = false
