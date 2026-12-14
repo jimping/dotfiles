@@ -30,11 +30,19 @@ function mkd() {
     mkdir -p "$@" && cd "$@"
 }
 
-# Start an HTTP server from a directory, optionally specifying the port
+# Start an HTTP server from a directory: server [--lan] [port]
+# Nur lokal erreichbar, mit --lan auch für andere Geräte im Netzwerk
 function server() {
+    local bind="127.0.0.1" host="localhost"
+    if [ "$1" = "--lan" ]; then
+        shift
+        bind="0.0.0.0"
+        host=$(ipconfig getifaddr en0 || ipconfig getifaddr en1 || echo localhost)
+    fi
     local port="${1:-9000}"
-    (sleep 2 && open "http://localhost:${port}/") &
-    python3 -m http.server "$port"
+    echo "http://${host}:${port}/"
+    (sleep 2 && open "http://${host}:${port}/") &
+    python3 -m http.server "$port" --bind "$bind"
 }
 
 # Start a PHP server from a directory, optionally specifying the port
