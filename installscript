@@ -104,16 +104,32 @@ echo 'Install Google Fonts'
 echo '--------------'
 cd ~/Library/Fonts/ && rm -rf google-fonts && git clone https://github.com/google/fonts.git google-fonts && cd -
 
+echo 'Claude Code / Cursor: Anweisungen, Skills, Agents verlinken'
+echo '-----------------------------------------------------------'
+# Braucht den SSH-Key für GitHub; setup.sh ist idempotent
+AI_REPO="$HOME/code/imping/ai"
+if [ ! -d "$AI_REPO" ]; then
+    mkdir -p "$(dirname "$AI_REPO")"
+    git clone git@github.com:impingdigital/ai.git "$AI_REPO"
+fi
+if [ -f "$AI_REPO/setup.sh" ]; then
+    bash "$AI_REPO/setup.sh"
+else
+    echo "imping/ai fehlt (SSH-Key?). Später klonen und $AI_REPO/setup.sh ausführen."
+fi
+
 echo '++++++++++++++++++++++++++++++'
 echo '++++++++++++++++++++++++++++++'
 echo 'All done!'
 echo '++++++++++++++++++++++++++++++'
 echo 'Some optional tidbits'
 
-echo '1. Make sure dropbox is running first. If you have not backed up via Mackup yet, then run `mackup backup` to symlink preferences for a wide collection of apps to your dropbox. If you already had a backup via mackup run `mackup restore` You'\''ll find more info on Mackup here: https://github.com/lra/mackup.'
+echo '1. App-Einstellungen liegen per Mackup in iCloud Drive (Apps: macos/.mackup.cfg). Alter Mac: `mackup backup`, neuer Mac nach dem iCloud-Sync: `mackup restore`.'
 echo '2. Set some sensible os x defaults by running: $HOME/.dotfiles/macos/set-defaults.sh'
 echo '3. Make a .dotfiles-custom/shell/.aliases for your personal commands'
 echo '4. Office 365, Cloudya, TermHere and Sonos can not be installed automatically. Please do to manually if you want to.'
+echo '5. Claude Code (CLI) installieren und danach ~/code/imping/ai/setup.sh erneut ausführen, damit die MCP-Server eingetragen werden.'
+echo '6. MacGiro gibt es nicht per brew, bitte manuell installieren.'
 
 echo '++++++++++++++++++++++++++++++'
 echo '++++++++++++++++++++++++++++++'

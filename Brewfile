@@ -71,6 +71,8 @@ brew "mas"
 brew "minikube"
 # NCurses Disk Usage
 brew "ncdu"
+# Lokale LLMs, läuft als Dienst
+brew "ollama", restart_service: :changed
 # PNG file optimizer
 brew "optipng"
 # Check coding standards in PHP, JavaScript and CSS
@@ -153,12 +155,22 @@ cask "sonos"
 # Mesh VPN based on WireGuard
 cask "tailscale-app"
 # Nicht per brew installiert, aber auf diesem Mac vorhanden
+cask "blender"
+cask "chatgpt"
+cask "claude"
 cask "cursor"
 cask "docker-desktop"
+cask "google-drive"
 cask "lens"
+cask "lm-studio"
 cask "nordvpn"
+cask "obs"
 cask "omnidisksweeper"
+cask "screen-studio"
+cask "transmit"
 cask "visual-studio-code"
+cask "voiceink"
+cask "zoom"
 mas "1Password for Safari", id: 1569813296
 mas "Amphetamine", id: 937984704
 mas "ColorSlurp", id: 1287239339
@@ -167,6 +179,7 @@ mas "Final Cut Pro", id: 424389933
 mas "iMovie", id: 408981434
 mas "iStat Menus", id: 1319778037
 mas "Keynote", id: 361285480
+mas "LanScan", id: 472226235
 mas "Native SQLite Manager", id: 1416282836
 mas "Numbers", id: 361304891
 mas "Pages", id: 361309726
