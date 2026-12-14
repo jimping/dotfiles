@@ -29,9 +29,9 @@ ln -s $HOME/.dotfiles/shell/.vimrc $HOME/.vimrc
 rm $HOME/.vim
 ln -s $HOME/.dotfiles/shell/.vim $HOME/.vim
 
-# Activate z
-cd ~/.dotfiles/shell
-chmod +x z.sh
+# Symlink starship prompt
+mkdir -p $HOME/.config
+ln -sfn $HOME/.dotfiles/shell/starship.toml $HOME/.config/starship.toml
 
 sudo mkdir -p /usr/local/bin
 sudo chown "$(whoami):admin" /usr/local/bin
@@ -63,6 +63,8 @@ echo 'iTerm: Einstellungen aus den Dotfiles laden'
 echo '-------------------------------------------'
 defaults write com.googlecode.iterm2 PrefsCustomFolder -string "$HOME/.dotfiles/misc/iterm"
 defaults write com.googlecode.iterm2 LoadPrefsFromCustomFolder -bool true
+mkdir -p "$HOME/Library/Application Support/iTerm2/DynamicProfiles"
+ln -sfn "$HOME/.dotfiles/misc/iterm/catppuccin-profile.json" "$HOME/Library/Application Support/iTerm2/DynamicProfiles/catppuccin-profile.json"
 
 echo 'Install Python tools (uv)'
 echo '-------------------------'

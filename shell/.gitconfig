@@ -8,6 +8,14 @@
 [core]
 	excludesfile = ~/.global-gitignore
 	autocrlf = input
+	pager = delta
+[interactive]
+	diffFilter = delta --color-only
+[delta]
+	navigate = true
+	line-numbers = true
+[merge]
+	conflictStyle = zdiff3
 [pull]
 	rebase = false
 [filter "lfs"]

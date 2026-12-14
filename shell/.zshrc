@@ -1,11 +1,8 @@
 # Path to your oh-my-zsh configuration.
 ZSH=$HOME/.oh-my-zsh
 
-# Set name of the theme to load.
-# Look in ~/.oh-my-zsh/themes/
-# Optionally, if you set this to "random", it'll load a random theme each
-# time that oh-my-zsh is loaded.
-ZSH_THEME="robbyrussell"
+# Kein oh-my-zsh-Theme, den Prompt macht Starship (siehe unten)
+ZSH_THEME=""
 
 # Hide username in prompt
 DEFAULT_USER=$(whoami)
@@ -57,16 +54,11 @@ for file in ~/.dotfiles-custom/shell/.{exports,aliases,functions,zshrc}; do
 done
 unset file
 
-. $HOME/.dotfiles/shell/z.sh
-
 # Import ssh keys in keychain
 ssh-add --apple-load-keychain 2>/dev/null
 
 # Setup xdebug
 export XDEBUG_CONFIG="idekey=PHPSTORM"
-
-# Enable autosuggestions
-source /opt/homebrew/share/zsh-autosuggestions/zsh-autosuggestions.zsh
 
 # Android SDK
 export ANDROID_HOME=$HOME/Library/Android/sdk
@@ -120,3 +112,33 @@ command -v direnv >/dev/null && eval "$(direnv hook zsh)"
 
 # Unity CLI
 if [ -f "/Users/jonas/.unity/env" ]; then . "/Users/jonas/.unity/env"; fi
+
+# Interaktive Helfer. Reihenfolge ist wichtig: fzf, fzf-tab, autosuggestions, syntax-highlighting zuletzt
+if [[ -t 0 && -t 1 && -o zle ]]; then # nur mit echtem Terminal, nicht bei zsh -ic
+    # fzf: Ctrl+R History, Ctrl+T Dateien (Alt+C aus, Option wird für Sonderzeichen gebraucht)
+    if command -v fzf >/dev/null; then
+        export FZF_DEFAULT_OPTS="--height=50% --layout=reverse --border --color=16"
+        export FZF_DEFAULT_COMMAND="fd --type f --hidden --exclude .git"
+        export FZF_CTRL_T_COMMAND="$FZF_DEFAULT_COMMAND"
+        export FZF_CTRL_T_OPTS="--preview 'bat --color=always --style=numbers --line-range=:200 {}'"
+        FZF_ALT_C_COMMAND= source <(fzf --zsh)
+    fi
+
+    # Tab-Vervollständigung als durchsuchbare Liste
+    if [ -r /opt/homebrew/opt/fzf-tab/share/fzf-tab/fzf-tab.zsh ]; then
+        source /opt/homebrew/opt/fzf-tab/share/fzf-tab/fzf-tab.zsh
+        zstyle ':completion:*' menu no
+        zstyle ':completion:*:descriptions' format '[%d]'
+        zstyle ':fzf-tab:*' use-fzf-default-opts yes
+        zstyle ':fzf-tab:complete:(cd|z):*' fzf-preview 'eza -1 --color=always --icons $realpath'
+    fi
+
+    # zoxide: z <teil> springt, zi wählt aus
+    command -v zoxide >/dev/null && eval "$(zoxide init zsh)"
+    command -v starship >/dev/null && eval "$(starship init zsh)"
+
+    for file in /opt/homebrew/share/{zsh-autosuggestions/zsh-autosuggestions,zsh-syntax-highlighting/zsh-syntax-highlighting}.zsh; do
+        [ -r "$file" ] && source "$file"
+    done
+    unset file
+fi

@@ -4,6 +4,8 @@ export EDITOR="vim"
 # Larger bash history (allow 32³ entries; default is 500)
 export HISTSIZE=32768
 export HISTFILESIZE=$HISTSIZE
+# zsh: Einträge in ~/.zsh_history (HISTFILESIZE gilt nur für bash)
+export SAVEHIST=$HISTSIZE
 export HISTCONTROL=ignoredups
 # Make some commands not show up in history
 export HISTIGNORE="ls:cd:cd -:pwd:exit:date:* --help"
@@ -20,3 +22,6 @@ export LESS_TERMCAP_md="$ORANGE"
 # Don’t clear the screen after quitting a manual page
 export MANPAGER="less -X"
 
+
+# bat folgt dem Hell/Dunkel-Modus von macOS
+export BAT_OPTS="--theme=auto:system --theme-light='Catppuccin Latte' --theme-dark='Catppuccin Mocha'"

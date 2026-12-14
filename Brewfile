@@ -31,6 +31,24 @@ brew "doctl"
 brew "fastlane"
 # Play, record, convert, and stream select audio and video codecs
 brew "ffmpeg"
+# Moderner cat-Ersatz mit Syntaxfarben
+brew "bat"
+# Moderner ls-Ersatz
+brew "eza"
+# Moderner find-Ersatz
+brew "fd"
+# Fuzzy-Suche (Ctrl+R, Ctrl+T)
+brew "fzf"
+# Tab-Vervollständigung über fzf
+brew "fzf-tab"
+# Lesbare Git-Diffs
+brew "git-delta"
+# Git-Oberfläche im Terminal
+brew "lazygit"
+# Prompt
+brew "starship"
+# Schneller Ordnerwechsel (z)
+brew "zoxide"
 # GitHub command-line tool
 brew "gh"
 # PostScript- und PDF-Interpreter
@@ -121,6 +139,8 @@ brew "wrk"
 brew "xcodegen"
 # Fish-like fast/unobtrusive autosuggestions for zsh
 brew "zsh-autosuggestions"
+# Fish-like syntax highlighting for zsh
+brew "zsh-syntax-highlighting"
 # Fast, native macOS Calendar CLI built on go-eventkit
 brew "bro3886/tap/ical", trusted: true
 # Kubernetes CLI To Manage Your Clusters In Style!
@@ -148,6 +168,8 @@ cask "go-task/tap/go-task", trusted: true
 cask "google-chrome"
 # Tool to optimise images to a smaller size
 cask "imageoptim"
+# Schrift mit Icons für iTerm und Prompt
+cask "font-jetbrains-mono-nerd-font"
 # Terminal emulator as alternative to Apple's Terminal app
 cask "iterm2"
 # Desktop virtualization software

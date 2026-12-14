@@ -18,7 +18,7 @@ alias nah='git reset --hard;git clean -df'
 alias pp="php artisan test --parallel"
 alias d="php artisan dusk"
 alias config="vi ~/.ssh/config"
-alias copykey='command cat ~/.ssh/id_rsa.pub | pbcopy'
+alias copykey='command cat ~/.ssh/id_ed25519.pub | pbcopy'
 alias sail='./vendor/bin/sail'
 
 # JavaScript
@@ -32,6 +32,7 @@ alias gm="git merge"
 alias gnf="git checkout -b feature/"
 alias glog="git log --graph --pretty=format:'%Cred%h%Creset -%C(yellow)%d%Creset %s %Cgreen(%cr) %C(bold blue)<%an>%Creset' --abbrev-commit"
 alias gitlines="git diff --shortstat | awk '{print \"Inserted: \" \$4 \", Deleted: \" \$6}'"
+alias lg="lazygit"
 # Docker
 alias dc="docker compose"
 alias dcu="docker compose up -d"
@@ -39,8 +40,10 @@ alias dcu="docker compose up -d"
 # Fast open
 alias o="open ."
 
-# List all files colorized in long format
-alias l="ls -laF"
+# Dateilisten mit eza (ls selbst bleibt unverändert, Skripte und Agenten verlassen sich darauf)
+alias l="eza -la --icons --git --group-directories-first"
+alias ll="eza -l --icons --git --group-directories-first"
+alias lt="eza --tree --level=2 --icons --git-ignore"
 
 # PhpStorm
 alias pstorm='phpstorm'
@@ -86,7 +89,7 @@ alias desk="cd ~/Desktop"
 alias dl="cd ~/Downloads"
 
 # SSH
-alias sshc="ssh-copy-id -i ~/.ssh/id_rsa $1"
+alias sshc="ssh-copy-id -i ~/.ssh/id_ed25519 $1"
 alias sshr="ssh-keygen -R $1"
 
 # Other
