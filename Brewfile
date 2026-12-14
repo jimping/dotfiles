@@ -33,6 +33,8 @@ brew "fastlane"
 brew "ffmpeg"
 # GitHub command-line tool
 brew "gh"
+# PostScript- und PDF-Interpreter
+brew "ghostscript"
 # GIF image/animation creator/editor
 brew "gifsicle"
 # Quickly rewrite git repository history
@@ -105,6 +107,8 @@ brew "sdl2_ttf"
 brew "svgo"
 # User interface to the TELNET protocol
 brew "telnet"
+# Texterkennung (OCR)
+brew "tesseract"
 # Watch files and take action when they change
 brew "watchman"
 # Internet file retriever
