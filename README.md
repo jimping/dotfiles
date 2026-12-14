@@ -2,7 +2,7 @@
 
 My personal dotfiles for a Mac with Apple Silicon.
 
-It contains the installation of some basic tools, some handy aliases and functions. Backups of settings are done via [Mackup](https://github.com/lra/mackup) to iCloud Drive, limited to the apps listed in `macos/.mackup.cfg`.
+It contains the installation of some basic tools, some handy aliases and functions.
 
 Voraussetzungen auf einem neuen Mac: im App Store und in iCloud angemeldet, `~/.ssh` und `~/.dotfiles-custom` vom alten Mac kopiert.
 

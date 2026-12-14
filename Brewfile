@@ -63,8 +63,6 @@ brew "libimobiledevice"
 brew "libraw"
 # Library to render SVG files using Cairo
 brew "librsvg"
-# Keep your Mac's application settings in sync
-brew "mackup"
 # Mac App Store command-line interface
 brew "mas"
 # Run a Kubernetes cluster locally
