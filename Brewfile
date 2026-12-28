@@ -164,6 +164,8 @@ cask "1password-cli"
 cask "anydesk"
 # A fast, cross-platform build tool inspired by Make, designed for modern workflows.
 cask "go-task/tap/go-task", trusted: true
+# Terminal
+cask "ghostty"
 # Web browser
 cask "google-chrome"
 # Tool to optimise images to a smaller size
